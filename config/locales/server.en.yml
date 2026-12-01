@@ -1,0 +1,3 @@
+en:
+  site_settings:
+    blazor_bridge_enabled: "Allow the Blazor app to open topics in an already open forum tab (discourse-blazor-bridge)"

@@ -1,0 +1,4 @@
+plugins:
+  blazor_bridge_enabled:
+    default: false
+    client: true
