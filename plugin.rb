@@ -24,9 +24,9 @@ module ::BlazorBridge
   end
 end
 
-require_relative "lib/blazor_bridge/bridge_controller"
-
 after_initialize do
+  require_relative "lib/blazor_bridge/bridge_controller"
+
   # Svaki korisnik ima svoj presence kanal koji samo on može vidjeti i u koji samo on može ući.
   register_presence_channel_prefix("blazor-bridge") do |channel_name|
     user_id = channel_name[%r{\A/blazor-bridge/user/(\d+)\z}, 1]
