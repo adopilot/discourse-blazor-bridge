@@ -14,5 +14,6 @@ Plugin je namjerno **poseban** (ne u `discourse-robot-mcp`, koji je samo za MCP 
 - Putanje: `/t /p /c /u /tag` (Blazor je tražio `/p/` za linkove na objave).
 - Blazor predlaže konfiguraciju `Forum:MostPutanja`, `Forum:MostApiKey`, `Forum:MostTimeoutMs` (3000).
 
-**Stanje:** v0.1.0 napisan lokalno; sintaksa i validacija putanja provjereni u kontejneru `app`, ali plugin NIJE instaliran na forumu ni testiran end-to-end.
-**Otvoreno:** potvrditi da `is_api?`, scope `blazor_bridge/bridge#open` i Presence `enter()` rade na ovoj verziji Discourse-a (test poslije rebuilda); dodati u `app.yml`; napraviti API ključ; dogovor s Blazor sesijom o formatu grešaka 401/403/429 (README ih navodi).
+**Stanje (2026-12-02):** v0.1.0 ŽIV na forum.robot.ba, instaliran preko app.yml, `blazor_bridge_enabled` uključen. Testirano u pravom browseru: forum tab ode na temu bez reloada. Scoped API ključ (korisnik system, scope blazor_bridge:open) čuva se samo na forum serveru, ne u repou.
+**Lekcija:** kontroler se mora učitati unutar `after_initialize` (ApplicationController ne postoji pri učitavanju plugin.rb), inače bootstrap pada u `db:migrate`. Scope API ključa se registruje tek dok je plugin uključen.
+**Otvoreno:** Blazor strana (ForumLink komponenta, POST api/Forum/Otvori) još nije napravljena/deploy-ana; Blazor sesija treba ključ od Admira i formate grešaka (403/429/404 → fallback), vidi README.
